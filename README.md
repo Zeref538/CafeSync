@@ -1,5 +1,7 @@
 # CafeSync - Smart Coffee Shop Management System
 
+[Read the case study](docs/case-study.html): what works, what does not, and how it is built.
+
 A comprehensive full-stack web application designed for coffee shop operations management. Built with React.js and TypeScript for the frontend, Firebase Cloud Functions for the backend, and Firebase Firestore for real-time data synchronization.
 
 ## Overview
