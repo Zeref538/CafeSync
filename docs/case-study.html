@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caf&egrave;Sync: A Coffee Shop Operations App, Honestly Described</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c12'/%3E%3Crect width='63' height='63' x='0.5' y='0.5' rx='13.5' fill='none' stroke='%238b5cf6' stroke-opacity='0.45'/%3E%3Ctext x='30' y='45' font-family='ui-monospace, Consolas, monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%23e6edf3'%3Ez%3C/text%3E%3Ccircle cx='47' cy='42' r='4.5' fill='%238b5cf6'/%3E%3C/svg%3E">
-<meta name="description" content="Case study: a TypeScript and Firebase app for running a coffee shop. What works, how the rule-based recommendations are built, and what the AI label does and does not cover.">
+<meta name="description" content="Case study: a TypeScript and Firebase app for running a coffee shop, how its rule-based recommendations are built, and what the AI label does not cover.">
+<link rel="canonical" href="https://zeref538.github.io/CafeSync/case-study.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zeref538.github.io/CafeSync/case-study.html">
+<meta property="og:title" content="CafèSync: A Coffee Shop Operations App, Honestly Described">
+<meta property="og:description" content="Case study: a TypeScript and Firebase app for running a coffee shop, how its rule-based recommendations are built, and what the AI label does not cover.">
+<meta property="og:image" content="https://zeref538.github.io/CafeSync/img/front-counter.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="725">
+<meta property="og:image:alt" content="The front counter screen: menu on the left, current order on the right">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CafèSync: A Coffee Shop Operations App, Honestly Described","description":"Case study: a TypeScript and Firebase app for running a coffee shop, how its rule-based recommendations are built, and what the AI label does not cover.","url":"https://zeref538.github.io/CafeSync/case-study.html","image":"https://zeref538.github.io/CafeSync/img/front-counter.jpg","inLanguage":"en","author":{"@type":"Person","name":"John Andrei Martinez","url":"https://johnandrei.vercel.app/"}}</script>
 <style>
   /* Self-hosted (SIL OFL, fonts/OFL.txt): no request to Google Fonts. */
   @font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-display: swap;
@@ -699,11 +710,11 @@
   <p data-mode="expert">Front Counter, Order Station, Kitchen and Management are separate routes under one layout, behind a protected-route wrapper. Roles are <code>manager</code>, <code>barista</code>, <code>cashier</code> and <code>kitchen</code>, and each role is sent to its own station after sign-in. The Order Station and Kitchen routes render the same page component, so 12 routes make 11 pages. State lives in four React contexts (auth, theme, socket, notification history).</p>
   <div class="shots">
     <figure class="doc-fig">
-  <a href="img/front-counter.jpg" class="fig-open"><img src="img/front-counter.jpg" alt="The front counter screen: menu grid on the left, current order and discount code on the right" loading="lazy"></a>
+  <a href="img/front-counter.jpg" class="fig-open"><img src="img/front-counter.jpg" width="1400" height="725" alt="The front counter screen: menu grid on the left, current order and discount code on the right" loading="lazy"></a>
   <figcaption>Front counter: menu on the left, the order being built on the right.</figcaption>
 </figure>
     <figure class="doc-fig">
-  <a href="img/orders.jpg" class="fig-open"><img src="img/orders.jpg" alt="The order station: pending, in progress and ready for pickup columns" loading="lazy"></a>
+  <a href="img/orders.jpg" class="fig-open"><img src="img/orders.jpg" width="1400" height="727" alt="The order station: pending, in progress and ready for pickup columns" loading="lazy"></a>
   <figcaption>Order station: three columns, from pending to ready for pickup.</figcaption>
 </figure>
   </div>
@@ -730,7 +741,7 @@
   <p data-mode="plain">The screens are a React app written in TypeScript. They ask one backend for everything: orders, stock, menu, analytics. The backend reads and writes a Firebase database (Firestore). The same backend code runs on Google Cloud Run when the app is online, and there is a smaller copy for working on a laptop.</p>
   <p data-mode="expert"><code>functions/index.js</code> exports one <code>onRequest</code> handler (<code>api</code>) that routes by hand-parsed path across orders, inventory, analytics, menu, employees, add-ons, discounts, notifications and weather. <code>functions/server.js</code> wraps it in Express for Cloud Run. <code>client/src/config/api.ts</code> points at the Cloud Run URL in production and at <code>localhost:5000</code> in development.</p>
   <figure class="doc-fig">
-  <a href="img/code.png" class="fig-open"><img src="img/code.png" alt="Bar chart of lines of code by area: client shared code, client pages, functions index.js, local dev server, other functions files, Python AI service" loading="lazy"></a>
+  <a href="img/code.png" class="fig-open"><img src="img/code.png" width="1650" height="645" alt="Bar chart of lines of code by area: client shared code, client pages, functions index.js, local dev server, other functions files, Python AI service" loading="lazy"></a>
   <figcaption>Lines of code by area, counted from the files git tracks. One file, <code>functions/index.js</code>, holds the entire API.</figcaption>
 </figure>
   <div class="note warn">
@@ -767,11 +778,11 @@
   </table></div>
   <p class="small muted">Five of the 12 live rules, read from <code>functions/index.js</code>. The thresholds are the ones in the code.</p>
   <figure class="doc-fig">
-  <a href="img/rules.png" class="fig-open"><img src="img/rules.png" alt="Bar chart of recommendation rule blocks by type, split into live and dead code" loading="lazy"></a>
+  <a href="img/rules.png" class="fig-open"><img src="img/rules.png" width="1650" height="600" alt="Bar chart of recommendation rule blocks by type, split into live and dead code" loading="lazy"></a>
   <figcaption>Live rule blocks (brown) and an older copy that never runs (grey), counted from <code>functions/index.js</code>.</figcaption>
 </figure>
   <figure class="doc-fig">
-  <a href="img/recommendations.jpg" class="fig-open"><img src="img/recommendations.jpg" alt="The analytics screen with a peak hours heatmap and the AI-powered recommendations panel" loading="lazy"></a>
+  <a href="img/recommendations.jpg" class="fig-open"><img src="img/recommendations.jpg" width="1400" height="729" alt="The analytics screen with a peak hours heatmap and the AI-powered recommendations panel" loading="lazy"></a>
   <figcaption>Peak hours heatmap and recommendation cards with Helpful and Not useful buttons, on sample data.</figcaption>
 </figure>
   <div class="note">
@@ -800,7 +811,7 @@
     The weather panel has the same story. The weather endpoint asks OpenWeatherMap when a <code>WEATHER_API_KEY</code> is set. Without one it returns plausible random values for Caloocan City (28 to 31 degrees in opening hours, a 30% chance of rain). The repo cannot tell me whether the live site has a key, so I do not claim the weather on screen is real.
   </p>
   <figure class="doc-fig">
-  <a href="img/audit.png" class="fig-open"><img src="img/audit.png" alt="Table of counts from the repository: 12 routes, 4 roles, 12 live rules, 6 Flask endpoints with 0 callers, 0 tests, 0 onSnapshot listeners, 4 socket listeners, 5 polls, 0 PayMongo mentions, open Firestore rules, 29,703 of 29,806 tracked files inside node_modules" loading="lazy"></a>
+  <a href="img/audit.png" class="fig-open"><img src="img/audit.png" width="1483" height="936" alt="Table of counts from the repository: 12 routes, 4 roles, 12 live rules, 6 Flask endpoints with 0 callers, 0 tests, 0 onSnapshot listeners, 4 socket listeners, 5 polls, 0 PayMongo mentions, open Firestore rules, 29,703 of 29,806 tracked files inside node_modules" loading="lazy"></a>
   <figcaption>Every row is counted from the tracked files by <code>docs/make_figures.py</code>.</figcaption>
 </figure>
 
@@ -831,7 +842,7 @@
     <li><b><code>node_modules</code> is committed.</b> Git tracks 29,703 of the repo's 29,806 files inside <code>node_modules</code>, even though <code>.gitignore</code> lists it. That is why the repo is slow to clone.</li>
   </ul>
   <figure class="doc-fig">
-  <a href="img/staff.jpg" class="fig-open"><img src="img/staff.jpg" alt="The staff performance screen with total sales, order counts and a top staff bar chart" loading="lazy"></a>
+  <a href="img/staff.jpg" class="fig-open"><img src="img/staff.jpg" width="1400" height="726" alt="The staff performance screen with total sales, order counts and a top staff bar chart" loading="lazy"></a>
   <figcaption>Staff performance, again on sample data: six staff, 5,802 orders, all generated.</figcaption>
 </figure>
 
